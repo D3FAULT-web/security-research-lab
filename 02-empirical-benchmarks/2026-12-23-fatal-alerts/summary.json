@@ -1,0 +1,313 @@
+{
+  "source": "https://raw.githubusercontent.com/logpai/loghub/master/BGL/BGL_2k.log_structured.csv",
+  "sha256": "3fe74103c0b02a28514534e2a47257a3f770135ca61afd425bbd3b9d6a31fe26",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seed": 231226,
+  "rounds": 10,
+  "service_sha256": "e498d72ead09c3129d64c1baadf2005bbb7fe093887872c2c35dcf73fe9b745c",
+  "results": [
+    {
+      "dataset": "BGL",
+      "policy": "Fatal",
+      "train": 1200,
+      "test": 800,
+      "tp": 46,
+      "fp": 81,
+      "fn": 0,
+      "tn": 673,
+      "recall": 1.0,
+      "precision": 0.36220472440944884,
+      "fpr": 0.10742705570291777,
+      "evasion_rate": 0.0,
+      "p95_us": 0.7,
+      "p99_us": 0.9
+    },
+    {
+      "dataset": "BGL",
+      "policy": "Veto",
+      "train": 1200,
+      "test": 800,
+      "tp": 46,
+      "fp": 81,
+      "fn": 0,
+      "tn": 673,
+      "recall": 1.0,
+      "precision": 0.36220472440944884,
+      "fpr": 0.10742705570291777,
+      "evasion_rate": 0.0,
+      "p95_us": 15.1,
+      "p99_us": 25.0
+    },
+    {
+      "dataset": "BGL",
+      "policy": "Bayes",
+      "train": 1200,
+      "test": 800,
+      "tp": 34,
+      "fp": 1,
+      "fn": 12,
+      "tn": 753,
+      "recall": 0.7391304347826086,
+      "precision": 0.9714285714285714,
+      "fpr": 0.001326259946949602,
+      "evasion_rate": 0.2608695652173913,
+      "p95_us": 19.2,
+      "p99_us": 30.8
+    },
+    {
+      "dataset": "Service",
+      "policy": "Fatal",
+      "train": 24000,
+      "test": 16000,
+      "tp": 812,
+      "fp": 1420,
+      "fn": 114,
+      "tn": 13654,
+      "recall": 0.8768898488120951,
+      "precision": 0.36379928315412186,
+      "fpr": 0.09420193711025607,
+      "evasion_rate": 0.12311015118790497,
+      "p95_us": 0.8,
+      "p99_us": 0.9
+    },
+    {
+      "dataset": "Service",
+      "policy": "Veto",
+      "train": 24000,
+      "test": 16000,
+      "tp": 812,
+      "fp": 1169,
+      "fn": 114,
+      "tn": 13905,
+      "recall": 0.8768898488120951,
+      "precision": 0.4098939929328622,
+      "fpr": 0.07755074963513334,
+      "evasion_rate": 0.12311015118790497,
+      "p95_us": 8.6,
+      "p99_us": 11.3
+    },
+    {
+      "dataset": "Service",
+      "policy": "Bayes",
+      "train": 24000,
+      "test": 16000,
+      "tp": 654,
+      "fp": 0,
+      "fn": 272,
+      "tn": 15074,
+      "recall": 0.7062634989200864,
+      "precision": 1.0,
+      "fpr": 0.0,
+      "evasion_rate": 0.2937365010799136,
+      "p95_us": 12.5,
+      "p99_us": 16.1
+    }
+  ],
+  "details": {
+    "BGL": {
+      "block_size": 20,
+      "valid_draws": 2000,
+      "flags_removed_vs_fatal": {
+        "Veto": [
+          0,
+          0
+        ],
+        "Bayes": [
+          51,
+          142
+        ]
+      },
+      "p99_by_pass_us": {
+        "Fatal": [
+          0.9,
+          0.8,
+          1.1,
+          0.9,
+          0.6,
+          0.5,
+          0.5,
+          0.7,
+          1.7,
+          0.7
+        ],
+        "Veto": [
+          21.9,
+          35.3,
+          29.9,
+          19.9,
+          22.0,
+          14.5,
+          14.6,
+          14.3,
+          22.9,
+          14.9
+        ],
+        "Bayes": [
+          44.7,
+          31.3,
+          33.7,
+          32.3,
+          19.9,
+          19.2,
+          23.5,
+          19.7,
+          27.0,
+          30.7
+        ]
+      },
+      "strata": {
+        "-": {
+          "rows": 754,
+          "flagged": {
+            "Fatal": 81,
+            "Veto": 81,
+            "Bayes": 1
+          }
+        },
+        "APPOUT": {
+          "rows": 1,
+          "flagged": {
+            "Fatal": 1,
+            "Veto": 1,
+            "Bayes": 0
+          }
+        },
+        "APPRES": {
+          "rows": 4,
+          "flagged": {
+            "Fatal": 4,
+            "Veto": 4,
+            "Bayes": 4
+          }
+        },
+        "APPSEV": {
+          "rows": 17,
+          "flagged": {
+            "Fatal": 17,
+            "Veto": 17,
+            "Bayes": 17
+          }
+        },
+        "APPTO": {
+          "rows": 2,
+          "flagged": {
+            "Fatal": 2,
+            "Veto": 2,
+            "Bayes": 2
+          }
+        },
+        "KERNMNTF": {
+          "rows": 11,
+          "flagged": {
+            "Fatal": 11,
+            "Veto": 11,
+            "Bayes": 0
+          }
+        },
+        "KERNREC": {
+          "rows": 5,
+          "flagged": {
+            "Fatal": 5,
+            "Veto": 5,
+            "Bayes": 5
+          }
+        },
+        "KERNTERM": {
+          "rows": 6,
+          "flagged": {
+            "Fatal": 6,
+            "Veto": 6,
+            "Bayes": 6
+          }
+        }
+      }
+    },
+    "Service": {
+      "block_size": 400,
+      "valid_draws": 2000,
+      "flags_removed_vs_fatal": {
+        "Veto": [
+          221,
+          280
+        ],
+        "Bayes": [
+          1510,
+          1647
+        ]
+      },
+      "p99_by_pass_us": {
+        "Fatal": [
+          0.8,
+          0.9,
+          0.9,
+          0.9,
+          1.0,
+          0.9,
+          1.0,
+          1.0,
+          0.8,
+          0.9
+        ],
+        "Veto": [
+          12.5,
+          13.4,
+          10.9,
+          9.1,
+          10.6,
+          11.5,
+          10.6,
+          10.6,
+          11.0,
+          11.9
+        ],
+        "Bayes": [
+          18.5,
+          15.0,
+          15.7,
+          10.5,
+          12.7,
+          15.8,
+          14.6,
+          16.5,
+          15.5,
+          16.7
+        ]
+      },
+      "strata": {
+        "0": {
+          "rows": 15074,
+          "flagged": {
+            "Fatal": 1420,
+            "Veto": 1169,
+            "Bayes": 0
+          }
+        },
+        "1": {
+          "rows": 453,
+          "flagged": {
+            "Fatal": 448,
+            "Veto": 448,
+            "Bayes": 448
+          }
+        },
+        "2": {
+          "rows": 321,
+          "flagged": {
+            "Fatal": 266,
+            "Veto": 266,
+            "Bayes": 172
+          }
+        },
+        "3": {
+          "rows": 152,
+          "flagged": {
+            "Fatal": 98,
+            "Veto": 98,
+            "Bayes": 34
+          }
+        }
+      }
+    }
+  }
+}
