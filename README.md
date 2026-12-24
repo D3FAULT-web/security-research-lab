@@ -42,6 +42,7 @@ security-research-lab/
 | Date | System | Stack & Capabilities | Repository & Walkthrough |
 | :--- | :--- | :--- | :--- |
 | 2026-12-23 | **SignalWeave** | Self-hosted authentication threat correlation engine (`Python 3.12`, `AsyncIO`, `SQLite`, `FastAPI`, `HTMX`, `Docker`) — 50,000 events in 1.37s | [GitHub](https://github.com/D3FAULT-web/signalweave) · [Medium](https://medium.com/@okydwiprass10/the-login-that-succeeded-after-eight-accounts-failed-82f1c4811461) |
+| 2026-12-24 | **IntentLock** | Offline PSBT policy preflight with a single-use SQLite ledger and 22 synthetic cases | [Lab prototype](./systems/intentlock) |
 
 ---
 
