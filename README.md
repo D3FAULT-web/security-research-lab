@@ -36,6 +36,7 @@ security-research-lab/
 | :--- | :--- | :--- | :--- |
 | 2026-12-23 | **What 97% Precision Hid in the Logs** | Loghub BGL (2,000 real records) + 40,000 synthetic service events | [View Benchmark](./02-empirical-benchmarks/2026-12-23-fatal-alerts) |
 | 2026-12-24 | **The SSH Failures Hidden in One Second** | Loghub Linux 2K (677 SSH PAM rows) + 30,000 synthetic SSH events | [View Benchmark](./02-empirical-benchmarks/2026-12-24-ssh-triage) |
+| 2026-12-24 | **When Tool Discovery Costs More Than the Catalog** | 7,680 simulated requests, schema costs and grant freshness | [Study and data](./02-empirical-benchmarks/2026-12-24-tool-discovery) |
 
 ### 03 · Standalone Security Engineering Systems
 
