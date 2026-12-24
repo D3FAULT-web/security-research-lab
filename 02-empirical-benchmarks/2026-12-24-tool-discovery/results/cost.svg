@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" font-family="Arial, sans-serif">
+<rect width="1120" height="600" fill="#f9f7f1"/>
+<rect x="56" y="40" width="26" height="6" fill="#067363"/>
+<text x="98" y="49" font-size="16" fill="#067363" font-weight="700" text-anchor="start">SECURITY RESEARCH LAB    /    TOOL DISCOVERY</text>
+<text x="56" y="111" font-size="46" fill="#153039" font-weight="700" text-anchor="start">When does selective loading pay off?</text>
+<text x="56" y="152" font-size="22" fill="#153039" font-weight="400" text-anchor="start">Change in context tokens per eligible task completed, relative to listing every eligible tool</text>
+<text x="56" y="206" font-size="16" fill="#536772" font-weight="700" text-anchor="start">TOOLS</text>
+<text x="760" y="206" font-size="16" fill="#536772" font-weight="700" text-anchor="start">FULL LIST</text>
+<text x="933" y="206" font-size="16" fill="#536772" font-weight="700" text-anchor="start">VERSIONED</text>
+<text x="190" y="206" font-size="16" fill="#b2492d" font-weight="700" text-anchor="start">MORE TOKENS</text>
+<text x="550" y="206" font-size="16" fill="#067363" font-weight="700" text-anchor="start">FEWER TOKENS</text>
+<rect x="497" y="221" width="2" height="270" fill="#728287"/>
+<text x="58" y="253" font-size="25" fill="#153039" font-weight="700" text-anchor="start">1</text>
+<rect x="196.02680000000004" y="231" width="301.97319999999996" height="28" fill="#bc4e2d"/>
+<text x="182.02680000000004" y="252" font-size="19" fill="#bc4e2d" font-weight="700" text-anchor="end">184.1%</text>
+<text x="858" y="253" font-size="22" fill="#153039" font-weight="400" text-anchor="end">63.00</text>
+<text x="1036" y="253" font-size="22" fill="#153039" font-weight="700" text-anchor="end">179.00</text>
+<text x="58" y="321" font-size="25" fill="#153039" font-weight="700" text-anchor="start">4</text>
+<rect x="498" y="299" width="56.120799999999996" height="28" fill="#067363"/>
+<text x="567.1208" y="320" font-size="19" fill="#067363" font-weight="700" text-anchor="start">34.2%</text>
+<text x="858" y="321" font-size="22" fill="#153039" font-weight="400" text-anchor="end">277.79</text>
+<text x="1036" y="321" font-size="22" fill="#153039" font-weight="700" text-anchor="end">182.72</text>
+<text x="58" y="389" font-size="25" fill="#153039" font-weight="700" text-anchor="start">16</text>
+<rect x="498" y="367" width="138.5472" height="28" fill="#067363"/>
+<text x="649.5472" y="388" font-size="19" fill="#067363" font-weight="700" text-anchor="start">84.5%</text>
+<text x="858" y="389" font-size="22" fill="#153039" font-weight="400" text-anchor="end">1,135.05</text>
+<text x="1036" y="389" font-size="22" fill="#153039" font-weight="700" text-anchor="end">176.15</text>
+<text x="58" y="457" font-size="25" fill="#153039" font-weight="700" text-anchor="start">64</text>
+<rect x="498" y="435" width="157.7516" height="28" fill="#067363"/>
+<text x="668.7516" y="456" font-size="19" fill="#067363" font-weight="700" text-anchor="start">96.2%</text>
+<text x="858" y="457" font-size="22" fill="#153039" font-weight="400" text-anchor="end">4,499.40</text>
+<text x="1036" y="457" font-size="22" fill="#153039" font-weight="700" text-anchor="end">171.35</text>
+<rect x="56" y="506" width="1008" height="1" fill="#bbc4bf"/>
+<text x="56" y="543" font-size="19" fill="#153039" font-weight="700" text-anchor="start">Synthetic workload  /  480 requests per configuration  /  o200k_base</text>
+<text x="56" y="573" font-size="18" fill="#536772" font-weight="400" text-anchor="start">Counts cover discovery messages only. No inference, billing or live MCP server.</text>
+</svg>
