@@ -1,0 +1,122 @@
+{
+  "trace": [
+    {
+      "batch": 1,
+      "arrivals": 1,
+      "local": 1,
+      "carried_service": 1,
+      "pending": 0
+    },
+    {
+      "batch": 2,
+      "arrivals": 0,
+      "local": 0,
+      "carried_service": 0,
+      "pending": 0
+    },
+    {
+      "batch": 3,
+      "arrivals": 0,
+      "local": 0,
+      "carried_service": 0,
+      "pending": 0
+    },
+    {
+      "batch": 4,
+      "arrivals": 13,
+      "local": 5,
+      "carried_service": 5,
+      "pending": 8
+    },
+    {
+      "batch": 5,
+      "arrivals": 4,
+      "local": 4,
+      "carried_service": 5,
+      "pending": 7
+    },
+    {
+      "batch": 6,
+      "arrivals": 0,
+      "local": 0,
+      "carried_service": 5,
+      "pending": 2
+    },
+    {
+      "batch": 7,
+      "arrivals": 4,
+      "local": 4,
+      "carried_service": 5,
+      "pending": 1
+    },
+    {
+      "batch": 8,
+      "arrivals": 1,
+      "local": 1,
+      "carried_service": 2,
+      "pending": 0
+    },
+    {
+      "batch": 9,
+      "arrivals": 4,
+      "local": 4,
+      "carried_service": 4,
+      "pending": 0
+    },
+    {
+      "batch": 10,
+      "arrivals": 0,
+      "local": 0,
+      "carried_service": 0,
+      "pending": 0
+    },
+    {
+      "batch": 11,
+      "arrivals": 1,
+      "local": 1,
+      "carried_service": 1,
+      "pending": 0
+    },
+    {
+      "batch": 12,
+      "arrivals": 4,
+      "local": 4,
+      "carried_service": 4,
+      "pending": 0
+    }
+  ],
+  "delay_batches": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

@@ -1,0 +1,39 @@
+name: Apache queue replay 2026-12-25
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '02-empirical-benchmarks/2026-12-25-apache-queue/**'
+      - '.github/workflows/apache-queue-20261225.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 02-empirical-benchmarks/2026-12-25-apache-queue
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+          python -m pip install -r requirements.txt
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/logpai/loghub/master/Apache/Apache_2k.log_structured.csv -o Apache_2k.log_structured.csv
+          python generate_dataset.py
+          python -m unittest -v
+          python run_benchmark.py
+          python spill.py
+          python render_visuals.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apache-queue-replay
+          path: |
+            02-empirical-benchmarks/2026-12-25-apache-queue/*.json
+            02-empirical-benchmarks/2026-12-25-apache-queue/results.csv
+            02-empirical-benchmarks/2026-12-25-apache-queue/*.png
+            02-empirical-benchmarks/2026-12-25-apache-queue/*.gif
