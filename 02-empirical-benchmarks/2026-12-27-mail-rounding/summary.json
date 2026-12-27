@@ -1,0 +1,164 @@
+{
+  "python": "3.12.16",
+  "system": "Linux",
+  "train": 3363,
+  "holdout": 1238,
+  "seed": 271226,
+  "passes": 3,
+  "rounded_minus_native_recall_ci95": [
+    -0.36784140969163,
+    -0.27450980392156865
+  ],
+  "synthetic_flags_by_tier": {
+    "0": {
+      "Native": 1983,
+      "Rounded": 337,
+      "Refit": 2716,
+      "Bitmap": 1983,
+      "count": 28428
+    },
+    "1": {
+      "Native": 445,
+      "Rounded": 251,
+      "Refit": 488,
+      "Bitmap": 445,
+      "count": 554
+    },
+    "2": {
+      "Native": 406,
+      "Rounded": 126,
+      "Refit": 392,
+      "Bitmap": 406,
+      "count": 495
+    },
+    "3": {
+      "Native": 413,
+      "Rounded": 4,
+      "Refit": 242,
+      "Bitmap": 413,
+      "count": 523
+    }
+  },
+  "results": [
+    {
+      "dataset": "Holdout",
+      "mode": "Native",
+      "tp": 365,
+      "fp": 43,
+      "tn": 740,
+      "fn": 90,
+      "recall": 0.8021978021978022,
+      "precision": 0.8946078431372549,
+      "fpr": 0.05491698595146871,
+      "evasion_rate": 0.1978021978021978,
+      "p95_us": 4.817,
+      "p99_us": 5.878,
+      "flips": 0
+    },
+    {
+      "dataset": "Holdout",
+      "mode": "Rounded",
+      "tp": 219,
+      "fp": 9,
+      "tn": 774,
+      "fn": 236,
+      "recall": 0.48131868131868133,
+      "precision": 0.9605263157894737,
+      "fpr": 0.011494252873563218,
+      "evasion_rate": 0.5186813186813187,
+      "p95_us": 5.488,
+      "p99_us": 9.674,
+      "flips": 180
+    },
+    {
+      "dataset": "Holdout",
+      "mode": "Refit",
+      "tp": 405,
+      "fp": 72,
+      "tn": 711,
+      "fn": 50,
+      "recall": 0.8901098901098901,
+      "precision": 0.8490566037735849,
+      "fpr": 0.09195402298850575,
+      "evasion_rate": 0.10989010989010989,
+      "p95_us": 5.528,
+      "p99_us": 6.43,
+      "flips": 133
+    },
+    {
+      "dataset": "Holdout",
+      "mode": "Bitmap",
+      "tp": 365,
+      "fp": 43,
+      "tn": 740,
+      "fn": 90,
+      "recall": 0.8021978021978022,
+      "precision": 0.8946078431372549,
+      "fpr": 0.05491698595146871,
+      "evasion_rate": 0.1978021978021978,
+      "p95_us": 13.4,
+      "p99_us": 126.2,
+      "flips": 0
+    },
+    {
+      "dataset": "Synthetic",
+      "mode": "Native",
+      "tp": 1264,
+      "fp": 1983,
+      "tn": 26445,
+      "fn": 308,
+      "recall": 0.8040712468193384,
+      "precision": 0.3892824145364952,
+      "fpr": 0.06975517095821021,
+      "evasion_rate": 0.19592875318066158,
+      "p95_us": 4.697,
+      "p99_us": 35.153,
+      "flips": 0
+    },
+    {
+      "dataset": "Synthetic",
+      "mode": "Rounded",
+      "tp": 381,
+      "fp": 337,
+      "tn": 28091,
+      "fn": 1191,
+      "recall": 0.24236641221374045,
+      "precision": 0.5306406685236769,
+      "fpr": 0.011854509638384692,
+      "evasion_rate": 0.7576335877862596,
+      "p95_us": 5.719,
+      "p99_us": 56.806,
+      "flips": 2533
+    },
+    {
+      "dataset": "Synthetic",
+      "mode": "Refit",
+      "tp": 1122,
+      "fp": 2716,
+      "tn": 25712,
+      "fn": 450,
+      "recall": 0.7137404580152672,
+      "precision": 0.29233976029181863,
+      "fpr": 0.09553960883635852,
+      "evasion_rate": 0.2862595419847328,
+      "p95_us": 5.248,
+      "p99_us": 46.911,
+      "flips": 2935
+    },
+    {
+      "dataset": "Synthetic",
+      "mode": "Bitmap",
+      "tp": 1264,
+      "fp": 1983,
+      "tn": 26445,
+      "fn": 308,
+      "recall": 0.8040712468193384,
+      "precision": 0.3892824145364952,
+      "fpr": 0.06975517095821021,
+      "evasion_rate": 0.19592875318066158,
+      "p95_us": 10.646,
+      "p99_us": 84.097,
+      "flips": 0
+    }
+  ]
+}
