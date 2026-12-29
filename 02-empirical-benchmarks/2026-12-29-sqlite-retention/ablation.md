@@ -1,0 +1,4 @@
+# Exploratory follow-up, declared during the main run
+The initially failing smoke check assumed ON at deletion always cleared IDs. Trial tz/80/440 retained IDs 1 and 2. The protocol excludes an arm on a single hit. Do not relax this rule. Keep timing contrasts descriptive even for disqualified arms.
+
+For all 64 primary blocks and 64 small synthetic blocks, compare two fresh databases with secure_delete explicitly OFF or ON from before schema creation, then ON for both purges and backups. Check pre-purge counts of extra literal ID occurrences and how many residual hits had multiple occurrences beforehand. This probes timing as a factor without asserting an internal mechanism. Use the same seeds. No exploratory timing recommendation. Exclude large rows from this follow-up because no ON hit was seen there in the initial partial inspection. This is not an independent confirmation.

@@ -1,0 +1,2 @@
+# Only for rendering the PNG. Measurement and verification use stdlib.
+Pillow==13.0.0

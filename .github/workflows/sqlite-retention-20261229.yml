@@ -1,0 +1,39 @@
+name: SQLite retention replay 20261229
+on:
+  push:
+    branches: [main]
+    paths:
+      - '02-empirical-benchmarks/2026-12-29-sqlite-retention/**'
+      - '.github/workflows/sqlite-retention-20261229.yml'
+  pull_request:
+    paths:
+      - '02-empirical-benchmarks/2026-12-29-sqlite-retention/**'
+      - '.github/workflows/sqlite-retention-20261229.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 02-empirical-benchmarks/2026-12-29-sqlite-retention
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and independently rerun all cells
+        run: |
+          sha256sum -c checksums.sha256
+          python -m unittest -v
+          python generate_dataset.py
+          python verify.py evidence
+          python independent.py
+          python run_benchmark.py replay
+          python verify.py replay --write
+          python ablation.py replay/ablation.csv
+          python crosscheck.py replay
