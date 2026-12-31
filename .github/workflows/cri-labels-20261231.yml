@@ -1,0 +1,29 @@
+name: CRI label provenance 20261231
+on:
+  push:
+    branches: [main]
+    paths: ['01-vulnerability-research/2026-12-31-cri-labels/**', '.github/workflows/cri-labels-20261231.yml']
+  pull_request:
+    paths: ['01-vulnerability-research/2026-12-31-cri-labels/**', '.github/workflows/cri-labels-20261231.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 01-vulnerability-research/2026-12-31-cri-labels
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify stored results and replay isolated fixtures
+        run: |
+          python3 -m venv --without-pip "$RUNNER_TEMP/cri"
+          export PATH="$RUNNER_TEMP/cri/bin:$PATH"
+          sha256sum -c checksums.sha256
+          python -B -m unittest -v
+          python -B verify_detection.py
+          sha256sum -c checksums.sha256
