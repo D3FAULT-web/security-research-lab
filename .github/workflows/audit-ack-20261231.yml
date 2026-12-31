@@ -1,0 +1,33 @@
+name: Audit receipts 20261231
+on:
+  push:
+    branches: [main]
+    paths: ['02-empirical-benchmarks/2026-12-31-audit-ack/**', '.github/workflows/audit-ack-20261231.yml']
+  pull_request:
+    paths: ['02-empirical-benchmarks/2026-12-31-audit-ack/**', '.github/workflows/audit-ack-20261231.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: 02-empirical-benchmarks/2026-12-31-audit-ack
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check evidence and repeat the writer experiment
+        run: |
+          set -eu
+          sha256sum -c checksums.sha256
+          python3 -m venv --without-pip "$RUNNER_TEMP/env"
+          export PATH="$RUNNER_TEMP/env/bin:$PATH"
+          python -B -m unittest -v
+          python -B verify.py raw
+          python -B verify.py repeat
+          python -B run_benchmark.py fresh
+          python -B analyze.py fresh
+          python -B verify.py fresh
