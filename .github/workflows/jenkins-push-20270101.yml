@@ -1,0 +1,30 @@
+name: Jenkins push evidence 20270101
+on:
+  push:
+    branches: [main]
+    paths: ['01-vulnerability-research/2027-01-01-jenkins-push/**', '.github/workflows/jenkins-push-20270101.yml']
+  pull_request:
+    paths: ['01-vulnerability-research/2027-01-01-jenkins-push/**', '.github/workflows/jenkins-push-20270101.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: 01-vulnerability-research/2027-01-01-jenkins-push
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify evidence and reproduce decisions
+        run: |
+          set -eu
+          sha256sum -c checksums.sha256
+          python3 -m venv --without-pip "$RUNNER_TEMP/lab"
+          export PATH="$RUNNER_TEMP/lab/bin:$PATH"
+          python -B -m unittest -v
+          python -B verify_detection.py > "$RUNNER_TEMP/results.json"
+          cmp detection_summary.json "$RUNNER_TEMP/results.json"
