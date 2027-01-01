@@ -1,0 +1,35 @@
+name: Export modes 20270101
+on:
+  push:
+    branches: [main]
+    paths: ['02-empirical-benchmarks/2027-01-01-export-modes/**', '.github/workflows/export-modes-20270101.yml']
+  pull_request:
+    paths: ['02-empirical-benchmarks/2027-01-01-export-modes/**', '.github/workflows/export-modes-20270101.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 02-empirical-benchmarks/2027-01-01-export-modes
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check both records and measure a new workload
+        run: |
+          set -eu
+          sha256sum -c checksums.sha256
+          python3 -m venv --without-pip "$RUNNER_TEMP/lab"
+          export PATH="$RUNNER_TEMP/lab/bin:$PATH"
+          python -B -m unittest -v
+          python -B verify.py
+          (cd repeat && python -B ../verify.py)
+          mkdir "$RUNNER_TEMP/new"
+          cp *.py protocol.* "$RUNNER_TEMP/new/"
+          cd "$RUNNER_TEMP/new"
+          python -B run_benchmark.py
+          python -B verify.py
