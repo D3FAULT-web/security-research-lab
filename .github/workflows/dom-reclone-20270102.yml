@@ -1,0 +1,33 @@
+name: DOM revision evidence 20270102
+on:
+  push:
+    branches: [main]
+    paths: ['01-vulnerability-research/2027-01-02-dom-reclone/**', '.github/workflows/dom-reclone-20270102.yml']
+  pull_request:
+    branches: [main]
+    paths: ['01-vulnerability-research/2027-01-02-dom-reclone/**', '.github/workflows/dom-reclone-20270102.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: 01-vulnerability-research/2027-01-02-dom-reclone
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate evidence and rebuild visuals
+        run: |
+          set -eu
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/replay"
+          export PATH="$RUNNER_TEMP/replay/bin:$PATH"
+          python -B -m unittest -v
+          python -B verify_detection.py > "$RUNNER_TEMP/replay.json"
+          cmp "$RUNNER_TEMP/replay.json" detection_summary.json
+          python -m pip install --only-binary=:all: --no-deps -r requirements.lock
+          python -B render_visuals.py
