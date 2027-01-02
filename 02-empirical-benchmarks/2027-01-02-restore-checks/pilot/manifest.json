@@ -1,0 +1,13 @@
+{
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "os": "Linux",
+  "machine": "x86_64",
+  "ucd_sha256": "be4fecdb1e443150870aed25aefa85d2653fe48708a141f02ccc7c0441bc92c4",
+  "bytes": 12210176,
+  "db_sha256": "50abb4420379bf3c77d527e41f386c7362f950b3cefe16efb8213e50904a51bd",
+  "categories": 26,
+  "seed": 270102,
+  "rows": 143041,
+  "missing_names": 971071
+}

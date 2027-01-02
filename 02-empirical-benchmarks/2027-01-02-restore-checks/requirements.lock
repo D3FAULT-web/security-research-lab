@@ -1,0 +1,2 @@
+# Optional PNG rendering only. Benchmark, CI and verification use Python stdlib.
+Pillow==13.0.0
